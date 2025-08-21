@@ -1,0 +1,60 @@
+# Example multi-VM configuration
+# Copy to your own config file and customize
+
+# Default SSH key for all VMs (can be overridden per VM)
+default_ssh_key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEXAMPLE... user@hostname"
+
+vms:
+  - name: "web01"
+    image: "./images/ubuntu-24.04.raw"
+    hostname: "web01"
+    cpu: 2
+    memory: 2048
+    vnic: "vnic_web01"
+    physical_nic: "e1000g0"
+    username: "ubuntu"
+    # ssh_key: "ssh-ed25519 ..." # Optional: override default
+
+  - name: "web02"
+    image: "./images/ubuntu-24.04.raw"
+    hostname: "web02"
+    cpu: 2
+    memory: 2048
+    vnic: "vnic_web02"
+    physical_nic: "e1000g0"
+
+  - name: "db01"
+    image: "./images/ubuntu-24.04.raw"
+    hostname: "db01"
+    cpu: 4
+    memory: 8192
+    vnic: "vnic_db01"
+    physical_nic: "e1000g0"
+
+  - name: "lb01"
+    image: "./images/alpine-3.18.raw"
+    hostname: "lb01"
+    cpu: 1
+    memory: 1024
+    vnic: "vnic_lb01"
+    physical_nic: "e1000g0"
+    username: "alpine"
+    ssh_key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEXAMPLE... user@hostname"
+
+# Advanced configuration examples:
+  - name: "dev01"
+    image: "./images/ubuntu-24.04.raw"
+    hostname: "dev01"
+    cpu: 6
+    memory: 16384
+    vnic: "vnic_dev01"
+    physical_nic: "e1000g1"  # Different physical interface
+
+  - name: "test01"
+    image: "./images/centos-9.raw"
+    hostname: "test01"
+    cpu: 2
+    memory: 4096
+    vnic: "vnic_test01"
+    physical_nic: "e1000g0"
+    username: "centos"

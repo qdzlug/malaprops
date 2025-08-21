@@ -1,0 +1,31 @@
+# Runtime VM files
+vm-instances/
+configs/*.toml
+cloud-init/
+seed-*/
+*.iso
+
+# Temporary files
+debug.out
+ttya
+*.backup*
+test-*.sh
+test-*.yaml
+
+# VM images and bootrom (too large for git)
+images/*.raw
+images/*.img
+images/*.qcow2
+images/OVMF_*.fd
+
+# ZFS snapshots and temporary configs
+nova-cluster.yaml
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db

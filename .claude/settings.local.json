@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(chmod:*)",
+      "WebFetch(domain:github.com)",
+      "Bash(cat:*)",
+      "Bash(./scripts/vm-manager.sh:*)",
+      "Bash(dladm show-phys:*)",
+      "Bash(dladm show-vnic:*)",
+      "Bash(pfexec dladm create-vnic:*)",
+      "Bash(zfs list:*)",
+      "Bash(pkill:*)",
+      "Bash(pfexec zfs destroy:*)",
+      "Bash(rm:*)",
+      "Bash(for i in {2..6})",
+      "Bash(do pfexec dladm create-vnic -l e1000g0 vnic$i)",
+      "Bash(done)",
+      "Bash(mkdir:*)",
+      "Bash(pfexec pkill:*)",
+      "Bash(pfexec zfs clone:*)",
+      "Bash(./test-cloud-init.sh:*)",
+      "Bash(git add:*)",
+      "Bash(git init:*)"
+    ],
+    "deny": [],
+    "additionalDirectories": [
+      "/home/jschmidt/src/cloud-init"
+    ]
+  }
+}
